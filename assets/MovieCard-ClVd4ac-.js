@@ -1,0 +1,1 @@
+import{o as e,u as t}from"./index-BZw5wFy6.js";import{t as n}from"./MoviePoster-W9oYSwyS.js";var r=e();function i({movie:e,actions:i}){return r.jsxs(`article`,{className:`card`,children:[r.jsx(n,{title:e.title,poster:e.poster}),r.jsx(`h3`,{children:r.jsx(t,{to:`/movies/${e.id}`,children:e.title})}),i&&r.jsx(`div`,{className:`actions`,children:i})]})}export{i as t};

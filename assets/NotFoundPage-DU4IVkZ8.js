@@ -1,0 +1,1 @@
+import{o as e,u as t}from"./index-BZw5wFy6.js";import{t as n}from"./PageHeader-QKiOJeM1.js";var r=e();function i(){return r.jsxs(r.Fragment,{children:[r.jsx(n,{title:`Page not found`}),r.jsx(`p`,{children:r.jsx(t,{to:`/`,children:`Go to the home page`})})]})}export{i as default};

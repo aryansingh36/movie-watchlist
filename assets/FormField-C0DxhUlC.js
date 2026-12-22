@@ -1,0 +1,1 @@
+import{o as e}from"./index-BZw5wFy6.js";var t=e();function n({id:e,label:n,error:r,children:i}){let a=`${e}-error`;return t.jsxs(`div`,{className:`field`,children:[t.jsx(`label`,{htmlFor:e,children:n}),i({id:e,"aria-invalid":!!r,"aria-describedby":r?a:void 0}),r&&t.jsx(`p`,{id:a,className:`field-error`,children:r})]})}export{n as t};

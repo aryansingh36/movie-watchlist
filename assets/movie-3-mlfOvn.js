@@ -1,0 +1,1 @@
+var e=[`Action`,`Animation`,`Comedy`,`Drama`,`Horror`,`Romance`,`Sci-Fi`,`Thriller`],t={"to-watch":`To watch`,watching:`Watching`,watched:`Watched`};export{t as n,e as t};
