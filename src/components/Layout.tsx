@@ -1,9 +1,9 @@
 import { Suspense, useRef } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
-import { Button } from './Button';
 import { ErrorBoundary } from './ErrorBoundary';
 import { Spinner } from './Feedback';
+import { NavIcon } from './NavIcon';
 import { Toaster } from './Toaster';
 
 export function Layout() {
@@ -26,17 +26,6 @@ export function Layout() {
         <Link to="/" className="brand">
           Movie Watchlist
         </Link>
-        <nav aria-label="Main">
-          <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/movies">Movies</NavLink>
-          {username ? (
-            <Button variant="secondary" onClick={handleLogout}>
-              Log out ({username})
-            </Button>
-          ) : (
-            <NavLink to="/login">Log in</NavLink>
-          )}
-        </nav>
       </header>
       <main ref={mainRef} tabIndex={-1}>
         <ErrorBoundary>
@@ -48,6 +37,27 @@ export function Layout() {
       <footer>
         <p>Demo app: your changes are lost when you refresh the page.</p>
       </footer>
+      <nav className="bottom-nav" aria-label="Main">
+        <NavLink to="/" end className="nav-item">
+          <NavIcon name="home" />
+          Home
+        </NavLink>
+        <NavLink to="/movies" className="nav-item">
+          <NavIcon name="movies" />
+          Movies
+        </NavLink>
+        {username ? (
+          <button type="button" className="nav-item" onClick={handleLogout}>
+            <NavIcon name="logout" />
+            Log out
+          </button>
+        ) : (
+          <NavLink to="/login" className="nav-item">
+            <NavIcon name="login" />
+            Log in
+          </NavLink>
+        )}
+      </nav>
       <Toaster />
     </>
   );
