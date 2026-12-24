@@ -1,9 +1,9 @@
 import { Suspense, useRef } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import { Button } from './Button';
 import { ErrorBoundary } from './ErrorBoundary';
 import { Spinner } from './Feedback';
-import { NavIcon } from './NavIcon';
 import { Toaster } from './Toaster';
 
 export function Layout() {
@@ -18,14 +18,23 @@ export function Layout() {
 
   return (
     <>
-      {/* A button, not href="#main", because HashRouter uses the URL hash. */}
       <button type="button" className="skip-link" onClick={() => mainRef.current?.focus()}>
         Skip to main content
       </button>
       <header className="site-header">
-        <Link to="/" className="brand">
-          Movie Watchlist
+        <Link to="/" className="brand" aria-label="Frame home">
+          <span className="brand-mark" aria-hidden="true">F</span>
+          <span>frame<span style={{ color: 'var(--accent)' }}>.</span></span>
         </Link>
+        <nav aria-label="Main">
+          <NavLink to="/" end>Overview</NavLink>
+          <NavLink to="/movies">My films</NavLink>
+          {username ? (
+            <Button variant="secondary" onClick={handleLogout}>Log out</Button>
+          ) : (
+            <NavLink to="/login">Log in</NavLink>
+          )}
+        </nav>
       </header>
       <main ref={mainRef} tabIndex={-1}>
         <ErrorBoundary>
@@ -34,30 +43,7 @@ export function Layout() {
           </Suspense>
         </ErrorBoundary>
       </main>
-      <footer>
-        <p>Demo app: your changes are lost when you refresh the page.</p>
-      </footer>
-      <nav className="bottom-nav" aria-label="Main">
-        <NavLink to="/" end className="nav-item">
-          <NavIcon name="home" />
-          Home
-        </NavLink>
-        <NavLink to="/movies" className="nav-item">
-          <NavIcon name="movies" />
-          Movies
-        </NavLink>
-        {username ? (
-          <button type="button" className="nav-item" onClick={handleLogout}>
-            <NavIcon name="logout" />
-            Log out
-          </button>
-        ) : (
-          <NavLink to="/login" className="nav-item">
-            <NavIcon name="login" />
-            Log in
-          </NavLink>
-        )}
-      </nav>
+      <footer><p>FRAME / A personal space for the films worth remembering.</p><p>Demo app · Changes reset when you refresh.</p></footer>
       <Toaster />
     </>
   );

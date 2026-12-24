@@ -1,4 +1,4 @@
-# Movie Watchlist
+# frame. — Movie Watchlist
 
 A React + TypeScript single page app for tracking movies (5COSC026W coursework).
 

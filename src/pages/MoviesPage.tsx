@@ -28,8 +28,9 @@ export default function MoviesPage() {
   return (
     <>
       <PageHeader title="Movies">
-        <Link to="/movies/new" className="btn btn-primary">Add movie</Link>
+        <Link to="/movies/new" className="btn btn-primary">＋ Add a film</Link>
       </PageHeader>
+      <p style={{ marginTop: '-1.1rem' }}>Your collection, all in one place. Search, sort and keep track of what to watch next.</p>
 
       <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
         <FormField id="search" label="Search title or director">
@@ -66,7 +67,7 @@ export default function MoviesPage() {
         </FormField>
       </form>
 
-      <h2 aria-live="polite">
+      <h2 aria-live="polite" style={{ marginTop: '1.8rem' }}>
         {resultCount} {resultCount === 1 ? 'movie' : 'movies'}
       </h2>
 

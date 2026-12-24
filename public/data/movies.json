@@ -14,7 +14,7 @@
   {
     "id": "2",
     "title": "Spirited Away",
-    "poster": "posters/spirited-away.jpg",
+    "poster": "https://i.pinimg.com/736x/93/6b/c2/936bc2c8a46385dddd69ecaa1fe1d2d5.jpg",
     "director": "Hayao Miyazaki",
     "year": 2001,
     "genre": "Animation",
@@ -26,7 +26,7 @@
   {
     "id": "3",
     "title": "Parasite",
-    "poster": "posters/parasite.jpg",
+    "poster": "https://i.pinimg.com/1200x/a9/7d/26/a97d26449214bb756c75b4ed88d7b06e.jpg",
     "director": "Bong Joon-ho",
     "year": 2019,
     "genre": "Thriller",
