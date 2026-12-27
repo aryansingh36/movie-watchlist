@@ -18,6 +18,7 @@ export function MovieForm({ initialValues, submitLabel, onSubmit }: MovieFormPro
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [isSaving, setIsSaving] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [hasSubmitted, setHasSubmitted] = useState(false);
   const errors = validateMovie(values);
   const isValid = Object.keys(errors).length === 0;
 
@@ -29,11 +30,15 @@ export function MovieForm({ initialValues, submitLabel, onSubmit }: MovieFormPro
       setValues((v) => ({ ...v, [name]: e.target.value })),
     onBlur: () => setTouched((t) => ({ ...t, [name]: true })),
   });
-  const errorFor = (name: Field) => (touched[name] ? errors[name] : undefined);
+  const errorFor = (name: Field) => (touched[name] || hasSubmitted ? errors[name] : undefined);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!isValid) return;
+    setHasSubmitted(true);
+    if (!isValid) {
+      setTouched(Object.fromEntries(Object.keys(values).map((field) => [field, true])) as Record<Field, boolean>);
+      return;
+    }
     setIsSaving(true);
     setSubmitError('');
     try {
@@ -49,7 +54,7 @@ export function MovieForm({ initialValues, submitLabel, onSubmit }: MovieFormPro
       <FormField id="title" label="Title" error={errorFor('title')}>
         {(props) => <input {...props} {...bind('title')} required />}
       </FormField>
-      <FormField id="poster" label="Poster image path or URL (optional)">
+      <FormField id="poster" label="Poster image path or URL (optional)" error={errorFor('poster')}>
         {(props) => <input {...props} {...bind('poster')} />}
       </FormField>
       <FormField id="director" label="Director" error={errorFor('director')}>
@@ -61,14 +66,14 @@ export function MovieForm({ initialValues, submitLabel, onSubmit }: MovieFormPro
       <FormField id="runtime" label="Runtime (minutes)" error={errorFor('runtime')}>
         {(props) => <input {...props} {...bind('runtime')} inputMode="numeric" required />}
       </FormField>
-      <FormField id="genre" label="Genre">
+      <FormField id="genre" label="Genre" error={errorFor('genre')}>
         {(props) => (
           <select {...props} {...bind('genre')}>
             {GENRES.map((g) => <option key={g}>{g}</option>)}
           </select>
         )}
       </FormField>
-      <FormField id="status" label="Status">
+      <FormField id="status" label="Status" error={errorFor('status')}>
         {(props) => (
           <select {...props} {...bind('status')}>
             {Object.entries(STATUS_LABELS).map(([value, label]) => (
@@ -88,7 +93,7 @@ export function MovieForm({ initialValues, submitLabel, onSubmit }: MovieFormPro
       {submitError && <p role="alert" className="field-error">{submitError}</p>}
       <div className="actions">
         <Link to="/movies" className="btn btn-secondary">Cancel</Link>
-        <Button type="submit" disabled={!isValid || isSaving}>
+        <Button type="submit" disabled={isSaving}>
           {isSaving ? 'Saving…' : submitLabel}
         </Button>
       </div>
