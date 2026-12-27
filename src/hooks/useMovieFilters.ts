@@ -11,18 +11,23 @@ export function useMovieFilters(movies: Movie[]) {
   const [page, setPage] = useState(1);
 
   const filtered = useMemo(() => {
-    const term = filters.search.trim().toLowerCase();
+    const term = filters.search.trim().toLocaleLowerCase();
     return movies
       .filter(
-        (m) =>
-          (m.title.toLowerCase().includes(term) || m.director.toLowerCase().includes(term)) &&
-          (filters.genre === 'all' || m.genre === filters.genre) &&
-          (filters.status === 'all' || m.status === filters.status),
+        (movie) =>
+          (movie.title.toLocaleLowerCase().includes(term) || movie.director.toLocaleLowerCase().includes(term)) &&
+          (filters.genre === 'all' || movie.genre === filters.genre) &&
+          (filters.status === 'all' || movie.status === filters.status),
       )
       .sort((a, b) => {
-        if (filters.sort === 'year-desc') return b.year - a.year;
-        if (filters.sort === 'rating-desc') return (b.rating ?? 0) - (a.rating ?? 0);
-        return a.title.localeCompare(b.title);
+        if (filters.sort === 'year-desc') {
+          return b.year - a.year || a.title.localeCompare(b.title);
+        }
+        if (filters.sort === 'rating-desc') {
+          // Movies without a rating stay after rated movies.
+          return (b.rating ?? -1) - (a.rating ?? -1) || a.title.localeCompare(b.title);
+        }
+        return a.title.localeCompare(b.title, undefined, { sensitivity: 'base' });
       });
   }, [movies, filters]);
 
@@ -32,9 +37,14 @@ export function useMovieFilters(movies: Movie[]) {
   return {
     filters,
     setFilter: <K extends keyof typeof initial>(key: K, value: (typeof initial)[K]) => {
-      setFilters((f) => ({ ...f, [key]: value }));
+      setFilters((current) => ({ ...current, [key]: value }));
       setPage(1);
     },
+    clearFilters: () => {
+      setFilters(initial);
+      setPage(1);
+    },
+    hasActiveFilters: filters.search.trim() !== '' || filters.genre !== 'all' || filters.status !== 'all',
     resultCount: filtered.length,
     visible: filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
     page: currentPage,
