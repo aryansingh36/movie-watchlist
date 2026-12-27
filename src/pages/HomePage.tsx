@@ -4,9 +4,9 @@ import { MovieCard } from '../components/MovieCard';
 import { useMovies } from '../hooks/useMovies';
 
 export default function HomePage() {
-  const { movies, isLoading, isError, retry } = useMovies();
-  const watched = movies.filter((m) => m.status === 'watched');
-  const inProgress = movies.filter((m) => m.status === 'watching');
+  const { movies, isLoading, isError, errorMessage, retry } = useMovies();
+  const watched = movies.filter((movie) => movie.status === 'watched');
+  const remaining = movies.filter((movie) => movie.status !== 'watched');
 
   return (
     <>
@@ -20,17 +20,17 @@ export default function HomePage() {
             <Link to="/movies/new" className="btn btn-secondary">＋ Add a film</Link>
           </div>
           {!isLoading && !isError && (
-            <div className="stats-row" aria-label="Your watchlist summary">
-              <span className="stat"><strong>{movies.length}</strong> films saved</span>
+            <div className="stats-row" aria-label="Your watchlist statistics">
+              <span className="stat"><strong>{movies.length}</strong> total movies</span>
               <span className="stat"><strong>{watched.length}</strong> watched</span>
-              <span className="stat"><strong>{inProgress.length}</strong> in progress</span>
+              <span className="stat"><strong>{remaining.length}</strong> remaining to watch</span>
             </div>
           )}
         </div>
       </section>
 
-      {isLoading && <Spinner label="Loading movies…" />}
-      {isError && <ErrorMessage message="We could not load your movies." onRetry={() => void retry()} />}
+      {isLoading && <Spinner label="Loading your movie collection…" />}
+      {isError && <ErrorMessage message={errorMessage ?? 'Your movie collection could not be loaded. Check your connection and try again.'} onRetry={() => void retry()} />}
       {!isLoading && !isError && (
         <section aria-labelledby="watched-heading">
           <div className="page-header" style={{ marginTop: '3.5rem', marginBottom: '1rem' }}>
@@ -41,7 +41,9 @@ export default function HomePage() {
             <Link to="/movies" className="btn btn-secondary">View all films ↗</Link>
           </div>
           {watched.length === 0 ? (
-            <EmptyState title="No watched movies yet" />
+            <EmptyState title="No watched movies yet">
+              <p>When you mark a movie as watched, it will appear here.</p>
+            </EmptyState>
           ) : (
             <ul className="grid">
               {watched.slice(0, 4).map((movie) => (

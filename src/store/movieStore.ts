@@ -7,6 +7,7 @@ type LoadStatus = 'idle' | 'loading' | 'success' | 'error';
 interface MovieState {
   movies: Movie[];
   loadStatus: LoadStatus;
+  loadError: string | null;
   loadMovies: () => Promise<void>;
   addMovie: (input: MovieInput) => Promise<Movie>;
   updateMovie: (id: string, input: MovieInput) => Promise<void>;
@@ -14,20 +15,22 @@ interface MovieState {
   toggleWatched: (id: string) => Promise<void>;
 }
 
-const replace = (movies: Movie[], next: Movie) => movies.map((m) => (m.id === next.id ? next : m));
+const replace = (movies: Movie[], next: Movie) => movies.map((movie) => (movie.id === next.id ? next : movie));
 
 export const useMovieStore = create<MovieState>()((set, get) => ({
   movies: [],
   loadStatus: 'idle',
+  loadError: null,
 
   loadMovies: async () => {
     const { loadStatus } = get();
     if (loadStatus === 'loading' || loadStatus === 'success') return;
-    set({ loadStatus: 'loading' });
+    set({ loadStatus: 'loading', loadError: null });
     try {
-      set({ movies: await movieService.getAll(), loadStatus: 'success' });
+      const movies = await movieService.getAll();
+      set({ movies, loadStatus: 'success', loadError: null });
     } catch {
-      set({ loadStatus: 'error' });
+      set({ loadStatus: 'error', loadError: 'Your movie collection could not be loaded. Check your connection and try again.' });
     }
   },
 
@@ -44,12 +47,12 @@ export const useMovieStore = create<MovieState>()((set, get) => ({
 
   deleteMovie: async (id) => {
     await movieService.remove(id);
-    set((state) => ({ movies: state.movies.filter((m) => m.id !== id) }));
+    set((state) => ({ movies: state.movies.filter((movie) => movie.id !== id) }));
   },
 
   // Optimistic update: change the screen first, undo if the request fails.
   toggleWatched: async (id) => {
-    const previous = get().movies.find((m) => m.id === id);
+    const previous = get().movies.find((movie) => movie.id === id);
     if (!previous) return;
     const watched = previous.status !== 'watched';
     const next: Movie = {
