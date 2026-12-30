@@ -85,6 +85,11 @@ npm run build
 ```bash
 npm run preview
 ```
+## How to login 
+
+1. enter any name or username as you like. (ex - "aryan").
+
+2.Make sure the password is at least 6 characters long. (ex-123456)
 
 ## Deployment to GitHub Pages
 
@@ -136,31 +141,82 @@ The movie store keeps movie changes in application state; the current JSON-backe
 
 Zustand stores manage the movie collection, favourite movie IDs, authentication session and toast messages. React state is used for local interface state such as form values, filters, pagination and dialog visibility.
 
-## Commit messages and feature updates
+## Commit History
 
-The following feature commit messages were used for the recent improvements:
+| No. | Date | Hash | Commit message |
 
-| Commit | Commit message | Summary |
-|---|---|---|
-| 8 | `feat: add movie sorting functionality` | Added sorting by movie title, release year and rating. |
-| 9 | `feat: improve empty and error states` | Improved feedback for empty search results and movie data loading failures. |
-| 10 | `feat: add movie collection statistics` | Added total movie, watched movie and remaining-to-watch counts. |
-| — | `feat: add favourite movies functionality` | Added favourite toggling, a favourites filter and persistent favourite selections. |
-
-Other requested improvements include stronger validation for adding and editing movies, and the updated interface colour palette. Add their final Git commit messages to this table if they were committed separately.
+| 1 | 22 Dec 2026 | edeaa1f | Movie watchlist Project |
+| 2 | 22 Dec 2026 | 8284f9a | Restyled navbar |
+| 3 | 24 Dec 2026 | f5a8d1d | updated the ui design to modern minimalist desgin |
+| 4 | 27 Dec 2026 | cb764dd | Removed old poster web link with poster folder |
+| 5 | 27 Dec 2026 | 588f802 | Changed color palette to a new one |
+| 6 | 27 Dec 2026 | d8eb3b1 | Improved validation rules and input checks |
+| 7 | 27 Dec 2026 | ce4f187 | added movie sorting functionality |
+| 8 | 27 Dec 2026 | d75183a | improved empty and error status |
+| 9 | 27 Dec 2026 | ac4fb37 | added favorite movie functionality |
+| 10 | 27 Dec 2026 | ad884e3 | updated the new readme.md file |
+| 11 | 30 Dec 2026 | 467e6b7 | Fix poster paths in movie data create table to enter in readme |
 
 ## Security limitations
 
 Authentication is simulated in the browser and does not protect real server-side data. The demo login should not be used as production authentication. A production application should authenticate users on a server and use appropriately secured sessions, such as `HttpOnly`, `Secure` and `SameSite` cookies.
 
-## Screenshots
+## Screenshot of pages 
 
-Add screenshots of the Home, Movies, Add/Edit Movie and Login pages here.
+Home page :
+![alt text](image.png)
+![alt text](image-1.png)
+
+My films page:
+where you can perform CRUD operations
+![alt text](image-2.png)
+![alt text](image-3.png)
+
+login page:
+![alt text](image-4.png)
 
 ## Reflection
 
-Add your own 250–400 word reflection here, following the coursework brief.
+I built a Movie Watchlist, a React and TypeScript single page application for
+recording films to watch and films already watched. I chose this domain because
+[your reason].
 
-## AI tools used
+I used Claude as permitted by the module's AI policy. It helped me in generating some of the
+initial code and helped with later changes and troubleshooting.
+I used it mostly to deal with poster segment and deployment of the project on the github. Moreover, I used claude to generate a live gitHub link as it was completely new to me. 
 
-Update this section to accurately describe the AI tools used during development, what they helped with, and which parts of the final code were reviewed, changed and tested by you.
+Through this project I learned [two things you can explain in your own words,
+for example how protected routes work or why movies are kept in a Zustand store].
+The part I found hardest to understand was [which part, and what helped].
+
+Authentication is only simulated. A fake token is stored in sessionStorage, so it
+survives a page refresh and is cleared when the tab closes. However, any script
+running on the page could read it, which makes it vulnerable to cross-site
+scripting (XSS). Because all checks happen in the browser, they can also be
+bypassed. A real application would verify users on a server and use a secure,
+HttpOnly cookie.
+
+With more time, I would save changes permanently using a backend, since they are
+currently lost on refresh. I would also use api keys for movie details such as their posters, release date and ratings, instead of creating a array of movie details and manually entering every single detail. That would save a lot of time and would make program more reliable. 
+
+Claude was used to generate the initial code, help with layout changes, diagnose
+deployment and poster problems, and solve issues regarding live gitHub deployment.
+
+## AI tool use declaration
+
+**Tool:** Claude (Anthropic)
+
+| Date | What I asked for | How Claude helped | Effect on code |
+
+| 22 Dec 2026 | Explain the project topics | Read the coursework brief and listed the domains | None |
+| 22 Dec 2026 | explain me the working of a movie-watchlist site.| Gave me a details about what is a movie watchlist and what things it must have.  | No effect on code yet |
+| 22 Dec 2026 | how do i add poster for the movies ? can i use api keys, check cwk description and let me know. | Explained TMDB API keys; then moved movie data to a JSON file and added poster display without an API | Data, service, card, form, pages, styles and tests |
+| 22 Dec 2026 | Restyle the navbar and centre the title | Wrote the bottom navbar, icons and CSS | Layout, NavIcon and stylesheet |
+| 22 Dec 2026 | Plan commits and deployment | Suggested a commit plan and GitHub Pages steps; explained a Layout file error | Guidance only |
+| 27 Dec 2026 | Explain duplicate data folders | Explained source files and build output | None |
+| 30 Dec 2026 | Republish the site | Explained redeployment and how to check GitHub Actions | None |
+| 30 Dec 2026 | Fix missing posters | Read my public repository, found the wrong poster paths and tested the fix on a copy; I applied it | Poster paths in movies.json |
+| 30 Dec 2026 | Create this AI log | Drafted this table | README only |
+
+I also asked short questions about the brief, login rules, single page applications and what a watchlist does.
+
