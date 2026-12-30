@@ -2,7 +2,7 @@
   {
     "id": "1",
     "title": "Inception",
-    "poster": "posters/inception.jpg",
+    "poster": "public/posters/inception.jpg",
     "director": "Christopher Nolan",
     "year": 2010,
     "genre": "Sci-Fi",
@@ -14,7 +14,7 @@
   {
     "id": "2",
     "title": "Spirited Away",
-    "poster": "posters/spirited-away.jpg",
+    "poster": "public/posters/spirited away.jpg",
     "director": "Hayao Miyazaki",
     "year": 2001,
     "genre": "Animation",
@@ -26,7 +26,7 @@
   {
     "id": "3",
     "title": "Parasite",
-    "poster": "posters/parasite.jpg",
+    "poster": "public/posters/parasite.jpg",
     "director": "Bong Joon-ho",
     "year": 2019,
     "genre": "Thriller",
@@ -38,7 +38,7 @@
   {
     "id": "4",
     "title": "The Grand Budapest Hotel",
-    "poster": "posters/the-grand-budapest-hotel.jpg",
+    "poster": "public/posters/The Grand Budapest Hotel.jpg",
     "director": "Wes Anderson",
     "year": 2014,
     "genre": "Comedy",
@@ -50,7 +50,7 @@
   {
     "id": "5",
     "title": "Mad Max: Fury Road",
-    "poster": "posters/mad-max-fury-road.jpg",
+    "poster": "public/posters/madmax.jpg",
     "director": "George Miller",
     "year": 2015,
     "genre": "Action",
@@ -62,7 +62,7 @@
   {
     "id": "6",
     "title": "Get Out",
-    "poster": "posters/get-out.jpg",
+    "poster": "public/posters/get out.jpg",
     "director": "Jordan Peele",
     "year": 2017,
     "genre": "Horror",
@@ -74,7 +74,7 @@
   {
     "id": "7",
     "title": "La La Land",
-    "poster": "posters/la-la-land.jpg",
+    "poster": "public/posters/la la land.jpg",
     "director": "Damien Chazelle",
     "year": 2016,
     "genre": "Romance",
@@ -86,7 +86,7 @@
   {
     "id": "8",
     "title": "The Godfather",
-    "poster": "posters/the-godfather.jpg",
+    "poster": "public/posters/the-godfather.jpg",
     "director": "Francis Ford Coppola",
     "year": 1972,
     "genre": "Drama",
@@ -98,7 +98,7 @@
   {
     "id": "9",
     "title": "Interstellar",
-    "poster": "posters/interstellar.jpg",
+    "poster": "public/posters/interstellar.jpg",
     "director": "Christopher Nolan",
     "year": 2014,
     "genre": "Sci-Fi",
@@ -110,7 +110,7 @@
   {
     "id": "10",
     "title": "Whiplash",
-    "poster": "posters/whiplash.jpg",
+    "poster": "public/posters/whiplash.jpg",
     "director": "Damien Chazelle",
     "year": 2014,
     "genre": "Drama",
@@ -122,7 +122,7 @@
   {
     "id": "11",
     "title": "Coco",
-    "poster": "posters/coco.jpg",
+    "poster": "public/posters/coco.jpg",
     "director": "Lee Unkrich",
     "year": 2017,
     "genre": "Animation",
@@ -134,7 +134,7 @@
   {
     "id": "12",
     "title": "Arrival",
-    "poster": "posters/arrival.jpg",
+    "poster": "public/posters/arrival.jpg",
     "director": "Denis Villeneuve",
     "year": 2016,
     "genre": "Sci-Fi",
