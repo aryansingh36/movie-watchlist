@@ -87,7 +87,7 @@ npm run preview
 ```
 ## How to login 
 
-1. enter any name or username as you like. (ex - "aryan").
+1. Enter any name or username as you like. (ex - "aryan").
 
 2.Make sure the password is at least 6 characters long. (ex-123456)
 
